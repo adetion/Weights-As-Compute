@@ -1,5 +1,7 @@
 # adetion
 
+## 项目目标：为全尺寸、未缩减的 DeepSeek V4-Flash（约 284B 总量 / 约 13B 激活；43 层；256 路由专家；top-6 + 1 共享；MXFP4 专家；本仓口径全量约 145.5 GiB）构建一个个人可独立构建的「权重即计算（weights-as-compute，在 DDR / 存储层次中）」落地原型。
+
 **本文件是本项目的需求、规划、实现与追溯的唯一真源（single source of truth），随项目推进持续更新。**
 其余所有文档/文本文件一律放在 [docs/](docs/)。
 
