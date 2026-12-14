@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#1f6feb"/>
+  <text x="72" y="118" fill="#f0f6fc" font-size="66" font-weight="800" letter-spacing="-1">Weights-As-Compute</text>
+  <text x="72" y="168" fill="#58a6ff" font-size="26" font-weight="600">Keep MoE weights in memory/storage — compute on them on demand</text>
+  <text x="72" y="212" fill="#8b949e" font-size="20">Full-size DeepSeek V4-Flash-shaped workload · 43 layers · 256 experts · top-6 + 1 shared · MXFP4 · ~145.5 GiB accounting</text>
+
+  <rect x="72" y="258" width="252" height="112" rx="14" fill="#161b22" stroke="#30363d"/>
+  <text x="92" y="300" fill="#f0f6fc" font-size="30" font-weight="700">213 tests</text>
+  <text x="92" y="330" fill="#8b949e" font-size="16">6 CI gates · reproducible</text>
+  <text x="92" y="352" fill="#8b949e" font-size="16">experiment JSON</text>
+
+  <rect x="344" y="258" width="252" height="112" rx="14" fill="#161b22" stroke="#30363d"/>
+  <text x="364" y="300" fill="#3fb950" font-size="30" font-weight="700">1.333×</text>
+  <text x="364" y="330" fill="#8b949e" font-size="16">SA cycle ratio vs INT4</text>
+  <text x="364" y="352" fill="#8b949e" font-size="16">at equal SQNR (SIMULATED)</text>
+
+  <rect x="616" y="258" width="252" height="112" rx="14" fill="#161b22" stroke="#30363d"/>
+  <text x="636" y="300" fill="#f0883e" font-size="30" font-weight="700">64 seeds</text>
+  <text x="636" y="330" fill="#8b949e" font-size="16">frozen pre-registration</text>
+  <text x="636" y="352" fill="#8b949e" font-size="16">T1 12/12 · T2 ≤1e-9</text>
+
+  <rect x="888" y="258" width="240" height="112" rx="14" fill="#161b22" stroke="#30363d"/>
+  <text x="908" y="300" fill="#a371f7" font-size="26" font-weight="700">MODEL_ONLY</text>
+  <text x="908" y="328" fill="#a371f7" font-size="24" font-weight="700">SIMULATED</text>
+  <text x="908" y="354" fill="#8b949e" font-size="15">DESIGNED · no silicon claims</text>
+
+  <text x="72" y="430" fill="#c9d1d9" font-size="21" font-weight="600">Expert pager + replaceable GEMV seam + JEDEC-calibrated DRAM/PIM simulator</text>
+  <text x="72" y="464" fill="#8b949e" font-size="18">Honest negatives kept in: S4 failed · T6 batch-1 null · hardware/vendor gates explicit</text>
+
+  <rect x="72" y="512" width="1056" height="58" rx="12" fill="#1f6feb" fill-opacity="0.15" stroke="#1f6feb"/>
+  <text x="96" y="548" fill="#f0f6fc" font-size="22" font-weight="600">github.com/adetion/Weights-As-Compute</text>
+  <text x="1104" y="548" fill="#8b949e" font-size="17" text-anchor="end">research testbed · MIT · open issues</text>
+</svg>
