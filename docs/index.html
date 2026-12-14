@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weights-As-Compute — MoE expert paging &amp; DRAM/PIM simulation testbed</title>
+<meta name="description" content="Open, reproducible research testbed for weights-as-compute on a full-size DeepSeek V4-Flash-shaped MoE workload: bounded-RAM + SSD expert pager, replaceable GEMV seam, JEDEC-calibrated DRAM/PIM simulator, pre-registered T1–T6 study. MODEL_ONLY / SIMULATED / DESIGNED evidence labels.">
+<meta property="og:title" content="Weights-As-Compute">
+<meta property="og:description" content="Keep MoE weights in memory/storage — compute on them on demand. Open simulation-class research testbed with pre-registered T1–T6 results.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="figures/og_card.png">
+<meta property="og:url" content="https://adetion.github.io/Weights-As-Compute/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Weights-As-Compute">
+<meta name="twitter:description" content="MoE expert paging + JEDEC-calibrated DRAM/PIM simulator + pre-registered MXFP4 bit-serial study. MODEL_ONLY / SIMULATED / DESIGNED — no silicon claims.">
+<meta name="twitter:image" content="figures/og_card.png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: #0d1117; color: #c9d1d9; line-height: 1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 48px 24px 72px; }
+  .hero { border: 1px solid #30363d; border-radius: 16px; overflow: hidden; background: #161b22; }
+  .hero img { display: block; width: 100%; height: auto; }
+  h1 { font-size: 2.2rem; margin: 32px 0 8px; color: #f0f6fc; letter-spacing: -0.02em; }
+  h2 { font-size: 1.35rem; margin: 40px 0 12px; color: #f0f6fc; }
+  p { margin: 10px 0; }
+  a { color: #58a6ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .lead { font-size: 1.15rem; color: #c9d1d9; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px; }
+  .btn { display: inline-block; padding: 10px 16px; border-radius: 10px; border: 1px solid #30363d; background: #21262d; color: #f0f6fc; font-weight: 600; }
+  .btn.primary { background: #238636; border-color: #2ea043; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+  .card { border: 1px solid #30363d; background: #161b22; border-radius: 12px; padding: 16px; }
+  .card strong { display: block; color: #f0f6fc; font-size: 1.05rem; margin-bottom: 4px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; background: #1f6feb33; color: #79c0ff; border: 1px solid #1f6feb66; margin-right: 6px; }
+  img.fig { width: 100%; height: auto; border-radius: 12px; border: 1px solid #30363d; margin-top: 12px; }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #30363d; color: #8b949e; font-size: 0.9rem; }
+  code { background: #21262d; border-radius: 6px; padding: 1px 5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><img src="figures/og_card.png" alt="Weights-As-Compute — MoE expert paging and DRAM/PIM simulation testbed"></div>
+
+  <h1>Weights-As-Compute</h1>
+  <p class="lead">Keep large-model weights in memory/storage and compute on them on demand — instead of baking them into silicon. An open, reproducible, simulation-class research testbed on a full-size DeepSeek V4-Flash-shaped MoE workload.</p>
+
+  <div class="buttons">
+    <a class="btn primary" href="https://github.com/adetion/Weights-As-Compute">GitHub Repository</a>
+    <a class="btn" href="https://github.com/adetion/Weights-As-Compute/blob/main/README.en.md">English README</a>
+    <a class="btn" href="https://github.com/adetion/Weights-As-Compute/blob/main/README.md">中文 README</a>
+    <a class="btn" href="https://github.com/adetion/Weights-As-Compute/releases/tag/v0.1.0">Release v0.1.0</a>
+  </div>
+
+  <h2>What's inside</h2>
+  <div class="grid">
+    <div class="card"><strong>Full-size accounting</strong><span>~284B total / ~13B active, 43 layers, 256 routed experts, top-6 + 1 shared, MXFP4, ~145.5 GiB.</span></div>
+    <div class="card"><strong>Expert pager</strong><span>Bounded RAM arena + SSD paging; 43 × 6 = 258 routed experts touched per token.</span></div>
+    <div class="card"><strong>Replaceable GEMV seam</strong><span>PagerSource interface; swap in FPGA near-memory or PIM backends without changing the forward path.</span></div>
+    <div class="card"><strong>DRAM/PIM simulator</strong><span>JEDEC-calibrated command-level timing, DRAMPower-style energy, refresh/ECC options.</span></div>
+    <div class="card"><strong>Pre-registered study</strong><span>T1–T6 frozen hash, 64 seeds, equal-SQNR MXFP4 bit-serial vs. INT4 group-scaled baseline.</span></div>
+    <div class="card"><strong>Honest evidence labels</strong><span><span class="tag">MODEL_ONLY</span><span class="tag">SIMULATED</span><span class="tag">DESIGNED</span> — no silicon claims; negative results kept.</span></div>
+  </div>
+
+  <h2>Stage 2 results at a glance</h2>
+  <p>T1 12/12 hand-derived JEDEC microbenchmarks exact · T2 8/8 energy vectors within 1e-9 · T3 MXFP4 bit-serial vs. INT4 at equal SQNR: SA cycle ratio 1.333×, energy ratio 1.224× · T4 64/64 seeds · T5 with refresh+ECC: makespan ratio 1.179× · T6 batch-1 = null (kept).</p>
+  <img class="fig" src="figures/stage2_results.svg" alt="Stage 2 pre-registered results chart">
+
+  <h2>Reproduce</h2>
+  <p><code>pytest -q tests/</code> · <code>python scripts/experiments_stage2.py --config configs/v4flash.json --dram configs/pud_dram.json --batch 1,8,64 --seeds 64 --out build/stage2.json</code></p>
+  <p>Full methodology, calibration, evidence boundaries, and related-work audit are in the <a href="https://github.com/adetion/Weights-As-Compute/tree/main/docs">docs/</a> directory. Contributions, independent reproduction, and methodology critique are welcome.</p>
+
+  <footer>
+    MIT License · <a href="https://github.com/adetion/Weights-As-Compute">github.com/adetion/Weights-As-Compute</a> · Results are MODEL_ONLY / SIMULATED / DESIGNED, not silicon measurements.
+  </footer>
+</div>
+</body>
+</html>
