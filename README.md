@@ -3,6 +3,20 @@
 [![pytest](https://img.shields.io/badge/pytest-213%20passed-brightgreen)](#) [![evidence](https://img.shields.io/badge/evidence-MODEL__ONLY%20%7C%20SIMULATED%20%7C%20DESIGNED-blue)](#0-六类陈述与认识论边界) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![English](https://img.shields.io/badge/README-English-blue)](README.en.md) [![Website](https://img.shields.io/badge/website-adetion.github.io-238636)](https://adetion.github.io/Weights-As-Compute/) [![Launch kit](https://img.shields.io/badge/launch%20kit-docs%2FLAUNCH__KIT.md-ff69b4)](docs/LAUNCH_KIT.md)
 
 
+> **English TL;DR (non-normative summary — the Chinese sections below remain the single source of truth.)**
+>
+> **Weights-As-Compute** is a reproducible research testbed for keeping a full-size DeepSeek V4-Flash-shaped MoE model's ~145.5 GiB of weights in the memory/storage hierarchy and paging in only what a token needs.
+>
+> - **Software layer — built & tested:** a self-built MoE expert pager (bounded RAM arena + SSD paging; MXFP4 experts stay on disk; lease/verify/prefetch; direct I/O; crash-consistent manifests). `213` pytest cases pass, six local CI scripts are green, and paged logits are bit-exact vs the resident oracle on synthetic/mock-real runs (`max_abs_diff = 0`).
+> - **Model & simulation layer — labeled:** a pre-registered model-level study (`MODEL_ONLY`: S1–S3 pass, S4 negative) and a command-level DRAM/PIM simulator study (`SIMULATED`: T1–T6, 64 seeds, frozen hashes; verdict `mechanism_supported`).
+> - **Hardware layer — not on silicon:** the PUD digital subsystem and RTL reference are `DESIGNED` (elaboration/synthesis checked, not functionally simulated, not on a board). FPGA and DRAM-PIM die work is `VENDOR_GATED`; full-size real-checkpoint packing/running is `SERVER_GATED` (M1/M2, pending).
+> - **Not claimed:** real V4-Flash tok/s, a 24-hour stability run, silicon measurements, or an external memory controller computing inside DRAM row buffers.
+>
+> **Read in English:** [README.en.md](README.en.md) · **Website:** [adetion.github.io/Weights-As-Compute](https://adetion.github.io/Weights-As-Compute/) · **Whitepaper:** [docs/WHITEPAPER.md](docs/WHITEPAPER.md) · **Results:** [docs/TOP_VENUE_RESULTS.md](docs/TOP_VENUE_RESULTS.md)
+>
+> **Independent project, not affiliated with DeepSeek.** License: MIT (see [LICENSE](LICENSE)).
+
+
 ## 项目目标：为全尺寸、未缩减的 DeepSeek V4-Flash（约 284B 总量 / 约 13B 激活；43 层；256 路由专家；top-6 + 1 共享；MXFP4 专家；本仓口径全量约 145.5 GiB）构建一个个人可独立构建的「权重即计算（weights-as-compute，在 DDR / 存储层次中）」落地原型。
 
 # 一句话描述：

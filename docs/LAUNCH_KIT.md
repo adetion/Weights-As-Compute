@@ -1,6 +1,8 @@
 # Weights-As-Compute — Launch Kit
 
-Ready-to-post copy for legitimate community launch. **Do not** spam, buy engagement, use bots, or astroturf. Post once per community, disclose you are the author, and answer technical questions honestly — including the limitations.
+Reference copy and talking points for a legitimate community launch. **Do not** spam, buy engagement, use bots, or astroturf. Post once per community, disclose you are the author, and answer technical questions honestly — including the limitations.
+
+> **Platform-rule warning (Hacker News, Reddit):** HN and Reddit (including r/LocalLLaMA and r/ComputerArchitecture) restrict AI-generated copy and self-promotion. The HN/Reddit text below is **talking points — rewrite it in your own words and submit it manually**. Do not paste it verbatim, do not automate these posts, and do not ask anyone to upvote or comment. Verify each community's current rules before posting.
 
 **Repo:** https://github.com/adetion/Weights-As-Compute
 
@@ -14,7 +16,7 @@ Ready-to-post copy for legitimate community launch. **Do not** spam, buy engagem
 
 ---
 
-## 1. Hacker News — Show HN
+## 1. Hacker News — Show HN (rewrite in your own words; manual submission only)
 
 **Title:** Show HN: Weights-As-Compute – MoE expert pager and DRAM/PIM simulator
 
@@ -33,7 +35,7 @@ Ready-to-post copy for legitimate community launch. **Do not** spam, buy engagem
 
 ---
 
-## 2. Reddit — r/LocalLLaMA
+## 2. Reddit — r/LocalLLaMA (rewrite in your own words; follow subreddit rules)
 
 **Title:** Weights-As-Compute: open testbed for MoE expert paging + MXFP4 bit-serial simulation
 
@@ -55,7 +57,7 @@ Ready-to-post copy for legitimate community launch. **Do not** spam, buy engagem
 
 ---
 
-## 3. Reddit — r/ComputerArchitecture
+## 3. Reddit — r/ComputerArchitecture (rewrite in your own words; follow subreddit rules)
 
 **Title:** Open simulation testbed + pre-registered study: DRAM/PIM weights-as-compute for MoE inference
 
