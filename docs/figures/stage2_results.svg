@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="960" height="560" rx="18" fill="#0d1117"/>
+  <text x="48" y="64" fill="#f0f6fc" font-size="30" font-weight="700">Stage 2: pre-registered results</text>
+  <text x="48" y="94" fill="#8b949e" font-size="16">Evidence label: SIMULATED — deterministic local simulator with explicit assumptions (not silicon measurement)</text>
+  <line x1="48" y1="116" x2="912" y2="116" stroke="#30363d" stroke-width="1"/>
+
+  <!-- legend -->
+  <rect x="640" y="46" width="14" height="14" rx="3" fill="#3fb950"/>
+  <text x="662" y="58" fill="#c9d1d9" font-size="13">achieved ratio</text>
+  <line x1="782" y1="53" x2="812" y2="53" stroke="#f0883e" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="820" y="58" fill="#c9d1d9" font-size="13">pre-registered threshold</text>
+
+  <!-- Row 1 T3 cycles -->
+  <text x="48" y="160" fill="#f0f6fc" font-size="17" font-weight="600">T3 · SA cycles (MXFP4 bit-serial vs INT4, equal SQNR)</text>
+  <text x="912" y="160" fill="#3fb950" font-size="17" font-weight="700" text-anchor="end">1.333×  ≥ 1.25</text>
+  <rect x="48" y="174" width="864" height="22" rx="11" fill="#21262d"/>
+  <rect x="48" y="174" width="627" height="22" rx="11" fill="#238636"/>
+  <line x1="48" y1="184" x2="48" y2="302" stroke="#f0883e" stroke-width="3" stroke-dasharray="6 4"/>
+  <line x1="704" y1="170" x2="704" y2="312" stroke="#f0883e" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="712" y="214" fill="#f0883e" font-size="12">1.25</text>
+
+  <!-- Row 2 T3 energy -->
+  <text x="48" y="250" fill="#f0f6fc" font-size="17" font-weight="600">T3 · SA energy ratio (same operating point)</text>
+  <text x="912" y="250" fill="#3fb950" font-size="17" font-weight="700" text-anchor="end">1.224×  ≥ 1.20</text>
+  <rect x="48" y="264" width="864" height="22" rx="11" fill="#21262d"/>
+  <rect x="48" y="264" width="576" height="22" rx="11" fill="#1f6feb"/>
+  <line x1="863" y1="260" x2="863" y2="286" stroke="#f0883e" stroke-width="2" stroke-dasharray="6 4"/>
+
+  <!-- Row 3 T5 makespan -->
+  <text x="48" y="340" fill="#f0f6fc" font-size="17" font-weight="600">T5 · DRAM makespan ratio with refresh + ECC enabled</text>
+  <text x="912" y="340" fill="#3fb950" font-size="17" font-weight="700" text-anchor="end">1.179×  ≥ 1.10</text>
+  <rect x="48" y="354" width="864" height="22" rx="11" fill="#21262d"/>
+  <rect x="48" y="354" width="553" height="22" rx="11" fill="#8957e5"/>
+  <line x1="791" y1="350" x2="791" y2="376" stroke="#f0883e" stroke-width="2" stroke-dasharray="6 4"/>
+
+  <line x1="48" y1="408" x2="912" y2="408" stroke="#30363d" stroke-width="1"/>
+  <text x="48" y="440" fill="#c9d1d9" font-size="15" font-weight="600">Trust + robustness checks</text>
+  <text x="48" y="468" fill="#8b949e" font-size="14">T1  JEDEC microbenchmarks: 12/12 exact hand-derived  ·  T2  energy vectors: 8/8 within 1e-9  ·  T4  batch 8/64: 64/64 seeds pass</text>
+  <text x="48" y="494" fill="#8b949e" font-size="14">Failures kept in the record: S4 model-level scheduling = 1.132× (failed)  ·  T6 batch-1 = 1.000× (null)</text>
+  <text x="48" y="532" fill="#6e7681" font-size="12">Data: build/stage2.json · docs/TOP_VENUE_RESULTS.md · docs/STAGE2_PREREG.md · github.com/adetion/Weights-As-Compute</text>
+</svg>
