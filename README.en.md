@@ -1,5 +1,7 @@
 # Weights-As-Compute
 
+[![ci](https://github.com/adetion/Weights-As-Compute/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adetion/Weights-As-Compute/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![website](https://img.shields.io/badge/website-adetion.github.io-238636)](https://adetion.github.io/Weights-As-Compute/)
+
 **A research testbed for keeping large-model weights in memory/storage and computing on them on demand — instead of baking them into silicon.**
 
 [Website](https://adetion.github.io/Weights-As-Compute/) · [中文说明](README.md) · [Launch kit / media assets](docs/LAUNCH_KIT.md) · [Whitepaper](docs/WHITEPAPER.md) · [Stage 2 results](docs/TOP_VENUE_RESULTS.md)
