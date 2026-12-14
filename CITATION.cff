@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Weights-As-Compute: MoE Expert Paging and Pre-Registered DRAM/PIM Simulation Testbed"
+message: "If you use this artifact, please cite it as below."
+type: software
+authors:
+  - name: "adetion"
+url: "https://github.com/adetion/Weights-As-Compute"
+repository-code: "https://github.com/adetion/Weights-As-Compute"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-14
+keywords:
+  - mixture-of-experts
+  - weights-as-compute
+  - processing-in-memory
+  - DRAM
+  - MXFP4
+  - expert paging
+  - simulation
+  - reproducibility
+abstract: >-
+  A reproducible, single-person-buildable research testbed for weights-as-compute on a
+  full-size DeepSeek V4-Flash-shaped MoE workload. Includes a bounded-RAM plus SSD expert
+  pager, a replaceable GEMV backend seam, a JEDEC-calibrated cycle-level DRAM/PIM timing
+  and energy simulator with refresh/ECC options, and a pre-registered Stage 2 study
+  (T1-T6, 64 seeds) of adaptive MXFP4 bit-plane truncation. Results are explicitly labeled
+  MODEL_ONLY, SIMULATED, or DESIGNED and are not silicon measurements.
