@@ -1,0 +1,13 @@
+.venv/
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+csrc/*.dylib
+csrc/*.so
+csrc/*.dll
+
+# Local credentials and externally published paper PDF
+adetion-GitHub
+adetion-GitHub.pub
+PAGE-*.pdf

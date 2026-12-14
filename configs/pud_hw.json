@@ -1,0 +1,58 @@
+{
+  "schema": "pud_hw/v1",
+  "description": "Single source of truth for PUD hardware parameters. The digital RTL (rtl/pud_pkg.sv) and the analytical model (sdq/pud/model.py PudParams) must both agree with this file; tests/test_pud_params.py enforces it.",
+  "cycle_timing": {
+    "banks": 32,
+    "rows_parallel": 8,
+    "mac_lanes": 64,
+    "t_rcd": 4,
+    "t_mac": 1,
+    "t_rp": 4
+  },
+  "physical": {
+    "banks": 32,
+    "rows_parallel": 8,
+    "mac_lanes": 64,
+    "t_rcd_ns": 45.0,
+    "t_mac_ns": 1.0,
+    "t_rp_ns": 45.0,
+    "clock_ghz": 1.6,
+    "bytes_in": 2,
+    "bytes_out": 4,
+    "e_byte_pj": 20.0,
+    "e_mac_pj": 0.0,
+    "adc_bits": 32,
+    "noise_sigma_rel": 0.0,
+    "seed": 0
+  },
+  "interface": {
+    "csr_addr_bits": 16,
+    "csr_data_bits": 32,
+    "act_stream_bits": 16,
+    "result_stream_bits": 32,
+    "engines": 4
+  },
+  "addr_map": {
+    "bank_bits": 5,
+    "row_bits": 17,
+    "col_bits": 11
+  },
+  "weight_handle": {
+    "layer_bits": 6,
+    "expert_bits": 8,
+    "tile_bits": 14
+  },
+  "ddr4_page_compat": {
+    "banks_per_chip": 16,
+    "chips": 1,
+    "io": 8,
+    "rows_per_bank": 32768,
+    "cols_per_row": 8192,
+    "t_ras_ns": 32.0,
+    "t_ras_short_ns": 6.0,
+    "t_rp_ns": 14.0,
+    "t_rpv_ns": 1.5,
+    "t_rcd_ns": 15.0,
+    "t_rcd_ns_source": "assumption (PAGE Table 1 omits tRCD)"
+  }
+}

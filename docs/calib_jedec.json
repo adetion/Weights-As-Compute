@@ -1,0 +1,93 @@
+{
+  "schema": "pud_calib_jedec/v1",
+  "note": "Hand-derived command microbenchmarks over the DDR4 timing block in configs/pud_dram.json. Each expected_finish is derived from the JEDEC bounds (tRCD, tRAS, tRP, tRRD, tFAW, tRFC, CL, tRTP, tWR) and the PIM MAC step, independent of the simulator implementation. Exact equality is required. SIMULATED, not measured.",
+  "expected_equality": "exact",
+  "benchmarks": [
+    {
+      "name": "act_pre_min",
+      "derivation": "ACT at 0; PRE no earlier than tRAS=52; PRE completes after tRP=23 -> 75",
+      "timing_overrides": {"refresh_enabled": false},
+      "commands": [["act", 0, 0], ["pre", 0]],
+      "expected_finish": 75
+    },
+    {
+      "name": "mac1_pre",
+      "derivation": "MAC 1 step (2 cycles) ends at 26 < tRAS; PRE at 52, done 75",
+      "timing_overrides": {"refresh_enabled": false},
+      "commands": [["act", 0, 0], ["mac", 0, 1], ["pre", 0]],
+      "expected_finish": 75
+    },
+    {
+      "name": "mac20_pre",
+      "derivation": "MAC 20 steps (40 cycles) ends at 64 > tRAS; PRE at 64, done 87",
+      "timing_overrides": {"refresh_enabled": false},
+      "commands": [["act", 0, 0], ["mac", 0, 20], ["pre", 0]],
+      "expected_finish": 87
+    },
+    {
+      "name": "mac32_pre",
+      "derivation": "MAC 32 steps (64 cycles) ends at 88; PRE at 88, done 111",
+      "timing_overrides": {"refresh_enabled": false},
+      "commands": [["act", 0, 0], ["mac", 0, 32], ["pre", 0]],
+      "expected_finish": 111
+    },
+    {
+      "name": "row_conflict",
+      "derivation": "ACT row0, PRE done 75; ACT row1 at 75 (tRC=tRAS+tRP); PRE at 127, done 150",
+      "timing_overrides": {"refresh_enabled": false},
+      "commands": [["act", 0, 0], ["pre", 0], ["act", 0, 1], ["pre", 0]],
+      "expected_finish": 150
+    },
+    {
+      "name": "two_banks_pre",
+      "derivation": "ACT b0 at 0, ACT b1 at tRRD=7; PRE b0 at 52 done 75, PRE b1 at 59 done 82",
+      "timing_overrides": {"refresh_enabled": false},
+      "commands": [["act", 0, 0], ["act", 1, 1], ["pre", 0], ["pre", 1]],
+      "expected_finish": 82
+    },
+    {
+      "name": "faw5",
+      "derivation": "ACT cycles 0,7,14,21; fifth ACT pushed to tFAW=32; row ready 32+24=56",
+      "timing_overrides": {"refresh_enabled": false},
+      "commands": [["act", 0, 0], ["act", 1, 1], ["act", 2, 2], ["act", 3, 3], ["act", 4, 4]],
+      "expected_finish": 56
+    },
+    {
+      "name": "faw8",
+      "derivation": "ACT cycles 0,7,14,21,32,39,46,53 under tFAW=32; row ready 53+24=77",
+      "timing_overrides": {"refresh_enabled": false},
+      "commands": [["act", 0, 0], ["act", 1, 1], ["act", 2, 2], ["act", 3, 3], ["act", 4, 4], ["act", 5, 5], ["act", 6, 6], ["act", 7, 7]],
+      "expected_finish": 77
+    },
+    {
+      "name": "refresh_block",
+      "derivation": "bank refresh due at 8; REF occupies 8..568 (tRFC=560); ACT at 568, row ready 592",
+      "first_refresh": 8,
+      "timing_overrides": {"refresh_enabled": true, "shared_bus": true},
+      "commands": [["wait", 8], ["act", 0, 0]],
+      "expected_finish": 592
+    },
+    {
+      "name": "refresh_bus4",
+      "derivation": "four REF commands serialize on the shared bus at 0,1,2,3; last completes 3+560=563",
+      "first_refresh": 0,
+      "timing_overrides": {"refresh_enabled": true, "shared_bus": true},
+      "commands": [["ref", 0], ["ref", 1], ["ref", 2], ["ref", 3]],
+      "expected_finish": 563
+    },
+    {
+      "name": "read_latency_cl32",
+      "derivation": "ACT at 0, RD at tRCD=24; data ready at 24+CL(32)+burst(4)=60",
+      "timing_overrides": {"refresh_enabled": false, "cl": 32},
+      "commands": [["act", 0, 0], ["rd", 0]],
+      "expected_finish": 60
+    },
+    {
+      "name": "ecc_mac20_pre",
+      "derivation": "ECC adds ceil(20/8)=3 cycles to the 40-cycle MAC, ends at 67; PRE at 67, done 90",
+      "timing_overrides": {"refresh_enabled": false, "ecc_enabled": true},
+      "commands": [["act", 0, 0], ["mac", 0, 20], ["pre", 0]],
+      "expected_finish": 90
+    }
+  ]
+}

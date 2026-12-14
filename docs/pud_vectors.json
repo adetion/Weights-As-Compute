@@ -1,0 +1,239 @@
+{
+  "schema": "pud_vectors/v1",
+  "config_schema": "pud_hw/v1",
+  "note": "Host-side oracle. Match cycles/mac_en_cycles with the RTL controller; match interface_bytes by counting bytes that cross the host<->device boundary. No simulation is implied.",
+  "cycle_timing": {
+    "banks": 32,
+    "rows_parallel": 8,
+    "mac_lanes": 64,
+    "t_rcd": 4,
+    "t_mac": 1,
+    "t_rp": 4
+  },
+  "vectors": [
+    {
+      "name": "tiny_64x256",
+      "layer": 0,
+      "expert": 0,
+      "tile": 0,
+      "command": {
+        "opcode": 4,
+        "rows": 64,
+        "cols": 256,
+        "flags": 0,
+        "weight_handle": 0,
+        "act_addr": 2147483648,
+        "out_addr": 2147549184,
+        "user": 0
+      },
+      "expected": {
+        "groups": 1,
+        "mac_steps": 4,
+        "per_group": 12,
+        "cycles": 12,
+        "mac_en_cycles": 4,
+        "interface_bytes": 768,
+        "macs": 16384,
+        "energy_pj": 15360.0
+      }
+    },
+    {
+      "name": "ref_4096x2048",
+      "layer": 0,
+      "expert": 0,
+      "tile": 0,
+      "command": {
+        "opcode": 4,
+        "rows": 4096,
+        "cols": 2048,
+        "flags": 0,
+        "weight_handle": 0,
+        "act_addr": 2147483648,
+        "out_addr": 2147549184,
+        "user": 0
+      },
+      "expected": {
+        "groups": 16,
+        "mac_steps": 32,
+        "per_group": 40,
+        "cycles": 640,
+        "mac_en_cycles": 512,
+        "interface_bytes": 20480,
+        "macs": 8388608,
+        "energy_pj": 409600.0
+      }
+    },
+    {
+      "name": "expert_w1_2048x4096",
+      "layer": 0,
+      "expert": 3,
+      "tile": 0,
+      "command": {
+        "opcode": 4,
+        "rows": 2048,
+        "cols": 4096,
+        "flags": 0,
+        "weight_handle": 49152,
+        "act_addr": 2147483648,
+        "out_addr": 2147549184,
+        "user": 0
+      },
+      "expected": {
+        "groups": 8,
+        "mac_steps": 64,
+        "per_group": 72,
+        "cycles": 576,
+        "mac_en_cycles": 512,
+        "interface_bytes": 16384,
+        "macs": 8388608,
+        "energy_pj": 327680.0
+      }
+    },
+    {
+      "name": "expert_w3_2048x4096",
+      "layer": 0,
+      "expert": 3,
+      "tile": 1,
+      "command": {
+        "opcode": 4,
+        "rows": 2048,
+        "cols": 4096,
+        "flags": 0,
+        "weight_handle": 49153,
+        "act_addr": 2147483648,
+        "out_addr": 2147549184,
+        "user": 0
+      },
+      "expected": {
+        "groups": 8,
+        "mac_steps": 64,
+        "per_group": 72,
+        "cycles": 576,
+        "mac_en_cycles": 512,
+        "interface_bytes": 16384,
+        "macs": 8388608,
+        "energy_pj": 327680.0
+      }
+    },
+    {
+      "name": "expert_w2_4096x2048",
+      "layer": 0,
+      "expert": 3,
+      "tile": 2,
+      "command": {
+        "opcode": 4,
+        "rows": 4096,
+        "cols": 2048,
+        "flags": 0,
+        "weight_handle": 49154,
+        "act_addr": 2147483648,
+        "out_addr": 2147549184,
+        "user": 0
+      },
+      "expected": {
+        "groups": 16,
+        "mac_steps": 32,
+        "per_group": 40,
+        "cycles": 640,
+        "mac_en_cycles": 512,
+        "interface_bytes": 20480,
+        "macs": 8388608,
+        "energy_pj": 409600.0
+      }
+    },
+    {
+      "name": "small_256x512",
+      "layer": 1,
+      "expert": 7,
+      "tile": 0,
+      "command": {
+        "opcode": 4,
+        "rows": 256,
+        "cols": 512,
+        "flags": 0,
+        "weight_handle": 4308992,
+        "act_addr": 2147483648,
+        "out_addr": 2147549184,
+        "user": 0
+      },
+      "expected": {
+        "groups": 1,
+        "mac_steps": 8,
+        "per_group": 16,
+        "cycles": 16,
+        "mac_en_cycles": 8,
+        "interface_bytes": 2048,
+        "macs": 131072,
+        "energy_pj": 40960.0
+      }
+    }
+  ],
+  "fused_vectors": [
+    {
+      "name": "tiny_expert",
+      "topology": {
+        "hidden": 64,
+        "inter": 32,
+        "layers": 2,
+        "topk": 2,
+        "shared": 1,
+        "bytes_in": 2,
+        "bytes_out": 4
+      },
+      "command": {
+        "opcode": 9,
+        "rows": 64,
+        "cols": 32,
+        "flags": 3,
+        "weight_handle": 0,
+        "act_addr": 2147483648,
+        "out_addr": 2147549184,
+        "user": 2147614720
+      },
+      "expected": {
+        "engine_cycles": 27,
+        "activation_bytes": 128,
+        "result_bytes": 256,
+        "interface_bytes_per_expert": 384,
+        "interface_bytes_total": 2304,
+        "macs_per_expert": 6144,
+        "layer_output_bytes": 396,
+        "routing_weight_bytes_per_layer": 12,
+        "chains": 6
+      }
+    },
+    {
+      "name": "v4flash_expert",
+      "topology": {
+        "hidden": 4096,
+        "inter": 2048,
+        "layers": 43,
+        "topk": 6,
+        "shared": 1,
+        "bytes_in": 2,
+        "bytes_out": 4
+      },
+      "command": {
+        "opcode": 9,
+        "rows": 4096,
+        "cols": 2048,
+        "flags": 3,
+        "weight_handle": 0,
+        "act_addr": 2147483648,
+        "out_addr": 2147549184,
+        "user": 2147614720
+      },
+      "expected": {
+        "engine_cycles": 1792,
+        "activation_bytes": 8192,
+        "result_bytes": 16384,
+        "interface_bytes_per_expert": 24576,
+        "interface_bytes_total": 7397376,
+        "macs_per_expert": 25165824,
+        "layer_output_bytes": 24604,
+        "routing_weight_bytes_per_layer": 28,
+        "chains": 301
+      }
+    }
+  ]
+}

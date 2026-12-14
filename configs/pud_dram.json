@@ -1,0 +1,82 @@
+{
+  "schema": "pud_dram/v1",
+  "description": "Stage 2 command-level DDR4 timing and energy parameters for the sim-class PUD study. Every timing is a public JEDEC/DDR4-class table value or an explicit assumption; this is not a datasheet for any specific part. SIMULATED, not measured.",
+  "tck_ns": 0.625,
+  "tck_ns_source": "DDR4-3200 data clock (1600 MHz), matches the PUD 1.6 GHz controller",
+  "hierarchy": {
+    "channels": 1,
+    "banks": 32,
+    "rows_per_bank": 32768,
+    "cols_per_row": 8192,
+    "data_bits": 64
+  },
+  "timing_ns": {
+    "t_rcd": 15.0,
+    "t_rp": 14.0,
+    "t_ras": 32.0,
+    "t_rrd_s": 4.0,
+    "t_rrd_l": 6.0,
+    "t_faw": 20.0,
+    "t_refi": 7800.0,
+    "t_rfc": 350.0,
+    "t_wr": 15.0,
+    "t_wtr_s": 2.5,
+    "t_wtr_l": 7.5,
+    "t_rtp": 7.5
+  },
+  "timing_cycles": {
+    "cl": 16,
+    "cwl": 12,
+    "burst_length": 8
+  },
+  "timing_sources": {
+    "t_rcd": "assumption (PAGE Table 1 omits tRCD); also configs/pud_hw.json ddr4_page_compat",
+    "t_rp": "configs/pud_hw.json ddr4_page_compat (public DDR4-class table value)",
+    "t_ras": "configs/pud_hw.json ddr4_page_compat (public DDR4-class table value)",
+    "t_rrd_s": "JEDEC DDR4 public timing table, 8Gb x8 class",
+    "t_rrd_l": "JEDEC DDR4 public timing table, 8Gb x8 class",
+    "t_faw": "JEDEC DDR4 public timing table, 8Gb x8 class",
+    "t_refi": "JEDEC DDR4 0-85C refresh interval (7.8 us)",
+    "t_rfc": "JEDEC DDR4 8Gb class tRFC (350 ns), per-bank refresh",
+    "t_wr": "JEDEC DDR4 public timing table",
+    "t_wtr_s": "JEDEC DDR4 public timing table",
+    "t_wtr_l": "JEDEC DDR4 public timing table",
+    "t_rtp": "JEDEC DDR4 public timing table",
+    "cl_cwl": "JEDEC DDR4-3200 CL16 class; CWL is an assumption"
+  },
+  "refresh": {
+    "enabled": true,
+    "per_bank": true,
+    "stagger": true
+  },
+  "ecc": {
+    "enabled": false,
+    "data_bits": 64,
+    "code_bits": 8,
+    "mac_overhead_cycles": 1,
+    "mac_overhead_per_steps": 8
+  },
+  "pim": {
+    "rows_parallel": 8,
+    "mac_lanes": 64,
+    "t_mac_ns": 1.0
+  },
+  "command_bus": {
+    "shared": true,
+    "cycles_per_command": 1
+  },
+  "energy": {
+    "vdd_v": 1.2,
+    "vpp_v": 2.5,
+    "idd0_ma": 45.0,
+    "idd2n_ma": 25.0,
+    "idd3n_ma": 30.0,
+    "idd4r_ma": 160.0,
+    "idd4w_ma": 150.0,
+    "idd5b_ma": 100.0,
+    "idd_source": "assumption: representative 8Gb x8 DDR4 IDD levels, not a vendor datasheet",
+    "e_sa_pj_per_element_bit": 0.02,
+    "e_adc_pj_per_output_bit": 0.02,
+    "sa_adc_source": "assumption parameterized for sensitivity; sense-amp physics is not modeled"
+  }
+}

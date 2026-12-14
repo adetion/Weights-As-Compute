@@ -1,0 +1,71 @@
+{
+  "schema": "pud_calib_energy/v1",
+  "note": "Reference vectors for the DRAMPower-style equations in sdq/pud/dram_energy.py. Expected values are closed-form from the assumed IDD/VDD block (E_act=576 pJ, E_pre=252 pJ, E_rd=390 pJ, E_wr=360 pJ, E_ref=29400 pJ, background=36 pJ/ns at tCK=0.625 ns, SA=0.02 pJ/element-bit, ADC=0.02 pJ/output-bit). Recomputation must match to 1e-9 relative. SIMULATED, not measured.",
+  "tolerance_rel": 1e-09,
+  "vectors": [
+    {
+      "name": "act_pre_x10",
+      "counts": {"act": 10, "pre": 10, "rd": 0, "wr": 0, "ref": 0},
+      "makespan_cycles": 1000,
+      "sa_element_bit_ops": 0,
+      "adc_bit_ops": 0,
+      "expected": {"act_pj": 5760.0, "pre_pj": 2520.0, "background_pj": 22500.0, "total_pj": 30780.0}
+    },
+    {
+      "name": "read_heavy",
+      "counts": {"act": 5, "pre": 5, "rd": 5, "wr": 0, "ref": 0},
+      "makespan_cycles": 0,
+      "sa_element_bit_ops": 0,
+      "adc_bit_ops": 0,
+      "expected": {"act_pj": 2880.0, "pre_pj": 1260.0, "rd_pj": 1950.0, "background_pj": 0.0, "total_pj": 6090.0}
+    },
+    {
+      "name": "refresh_x2",
+      "counts": {"act": 0, "pre": 0, "rd": 0, "wr": 0, "ref": 2},
+      "makespan_cycles": 10000,
+      "sa_element_bit_ops": 0,
+      "adc_bit_ops": 0,
+      "expected": {"ref_pj": 58800.0, "background_pj": 225000.0, "total_pj": 283800.0}
+    },
+    {
+      "name": "sa_planes1",
+      "counts": {"act": 0, "pre": 0, "rd": 0, "wr": 0, "ref": 0},
+      "makespan_cycles": 0,
+      "sa_element_bit_ops": 51200,
+      "adc_bit_ops": 0,
+      "expected": {"sa_pj": 1024.0, "total_pj": 1024.0}
+    },
+    {
+      "name": "sa_planes4",
+      "counts": {"act": 0, "pre": 0, "rd": 0, "wr": 0, "ref": 0},
+      "makespan_cycles": 0,
+      "sa_element_bit_ops": 204800,
+      "adc_bit_ops": 0,
+      "expected": {"sa_pj": 4096.0, "total_pj": 4096.0}
+    },
+    {
+      "name": "adc_8bit_4096out",
+      "counts": {"act": 0, "pre": 0, "rd": 0, "wr": 0, "ref": 0},
+      "makespan_cycles": 0,
+      "sa_element_bit_ops": 0,
+      "adc_bit_ops": 32768,
+      "expected": {"adc_pj": 655.36, "total_pj": 655.36}
+    },
+    {
+      "name": "mixed",
+      "counts": {"act": 1, "pre": 1, "rd": 0, "wr": 0, "ref": 1},
+      "makespan_cycles": 100,
+      "sa_element_bit_ops": 49152,
+      "adc_bit_ops": 512,
+      "expected": {"act_pj": 576.0, "pre_pj": 252.0, "ref_pj": 29400.0, "background_pj": 2250.0, "sa_pj": 983.04, "adc_pj": 10.24, "total_pj": 33471.28}
+    },
+    {
+      "name": "write_back_x3",
+      "counts": {"act": 3, "pre": 3, "rd": 0, "wr": 3, "ref": 0},
+      "makespan_cycles": 0,
+      "sa_element_bit_ops": 0,
+      "adc_bit_ops": 0,
+      "expected": {"act_pj": 1728.0, "pre_pj": 756.0, "wr_pj": 1080.0, "total_pj": 3564.0}
+    }
+  ]
+}
