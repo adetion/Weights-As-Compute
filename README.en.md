@@ -18,6 +18,19 @@ A reproducible, single-person-buildable prototype for **weights as compute** on 
 - **Cycle-level DRAM/PIM simulator:** JEDEC-calibrated timing, DRAMPower-style energy accounting, refresh/ECC options, and pre-registered T1–T6 experiments.
 - **MXFP4 bit-serial mechanism study:** adaptive bit-plane truncation for group-scaled E2M1/E8M0 experts vs. a strong INT4 group-scaled baseline.
 
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+    R["MoE router output<br/>43 layers × 6 routed experts + 1 shared"] --> P["PagerSource<br/>bounded RAM arena + SSD paging"]
+    P --> S["MXFP4 expert store<br/>on-disk, runtime dequant"]
+    P --> D["Replaceable GEMV dispatch<br/>simulator · FPGA · PIM"]
+    D --> M["Cycle-level DRAM/PIM model<br/>JEDEC timing + DRAMPower-style energy + refresh/ECC"]
+    M --> X["Pre-registered experiments<br/>T1–T6 · 64 seeds · frozen hash"]
+```
+
+All results carry an explicit evidence label: `MODEL_ONLY`, `SIMULATED`, or `DESIGNED`.
+
 ## Headline results (with evidence labels)
 
 | Result | Status / evidence |
