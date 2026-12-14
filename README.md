@@ -6,6 +6,16 @@
 【相关参考论文】PAGE- Processing-Using-DRAM Architecture-Circuits Co-Optimization for Efficient Acceleration of General Matrix-Vector Multiplication.pdf
 其余所有文档/文本文件一律放在 [docs/](docs/)。
 
+## 本项目旨在实现【可复现测量平台】
+
+**全尺寸 MoE 的软件级分页器：有界 RAM arena + SSD 分页，每 token 只触碰 43×6=258 个路由专家，专家在盘上保持 MXFP4 原样。这是 PAGE 的 GEMV 加速要面对的真实负载形态，但 PAGE 不负责分页。**
+
+**可替换 GEMV dispatch 的“物理接缝”：PagerSource 提供 acquire / get_expert / prefetch / stats / close 鸭子类型接口，GEMV 由可替换 compute dispatch 承担，FPGA 近存或 PUD 模拟器可以整块替换而前向零改动。这是把“软件原型”和“未来硬件”解耦的关键设计。**
+
+**预注册的仿真实验：Stage 2 的 T1–T6 在实验前冻结哈希，T1 手推 JEDEC 微基准 12/12 精确，T2 能量引擎与 DRAMPower 公式相对误差 ≤1e-9，T3 等 SQNR 下 MXFP4 位串行相对 INT4 的 SA 周期比 1.3333、能量比 1.2244。这批数字不是硅实测，但它们的假设明示、可复算、可证伪，比“模型输出”高一个证据等级。**
+
+---
+
 - 更新日期：2026-12-14
 - 软件层状态：**213 项 pytest 用例全过；六个 CI 脚本全绿（新增 `ci_pud_sim.sh`，Stage 2 模拟器门禁）。**
 - 模型级超越实验：**S1/S2/S3 通过、S4 未通过，verdict=`model_level_exceed`（`MODEL_ONLY`，仅 MoE 接口/卸载轴）**；见 [docs/PUD_SURPASS_PROGRAM.md](docs/PUD_SURPASS_PROGRAM.md)。
