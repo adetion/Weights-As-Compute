@@ -10,6 +10,9 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://adetion.github.io/Weights-As-Compute/">
+<link rel="alternate" hreflang="en" href="https://adetion.github.io/Weights-As-Compute/">
+<link rel="alternate" hreflang="zh-CN" href="https://adetion.github.io/Weights-As-Compute/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://adetion.github.io/Weights-As-Compute/">
 <meta property="og:site_name" content="Weights-As-Compute">
 <meta property="og:image" content="https://adetion.github.io/Weights-As-Compute/figures/og_card.png">
 <meta property="og:image:width" content="1200">
@@ -61,10 +64,15 @@
   img.fig { width: 100%; height: auto; border-radius: 12px; border: 1px solid #30363d; margin-top: 12px; }
   footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #30363d; color: #8b949e; font-size: 0.9rem; }
   code { background: #21262d; border-radius: 6px; padding: 1px 5px; }
+  .lang-switch { text-align: right; margin: 0 0 12px; font-size: 0.95rem; }
+  .budget input[type=range] { width: 100%; accent-color: #58a6ff; }
+  .budget .out { font-size: 1.05rem; color: #f0f6fc; }
+  .note { font-size: 0.88rem; color: #8b949e; }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <p class="lang-switch"><strong>English</strong> · <a href="zh.html">中文</a></p>
   <div class="hero"><img src="figures/og_card.png" alt="Weights-As-Compute — MoE expert paging and DRAM/PIM simulation testbed"></div>
 
   <h1>Weights-As-Compute</h1>
@@ -86,6 +94,30 @@
     <div class="card"><strong>Pre-registered study</strong><span>T1–T6 frozen hash, 64 seeds, equal-SQNR MXFP4 bit-serial vs. INT4 group-scaled baseline.</span></div>
     <div class="card"><strong>Honest evidence labels</strong><span><span class="tag">MODEL_ONLY</span><span class="tag">SIMULATED</span><span class="tag">DESIGNED</span> — no silicon claims; negative results kept.</span></div>
   </div>
+
+  <h2>Pager budget (simple arithmetic)</h2>
+  <div class="card budget">
+    <label for="arena">Arena budget: <strong id="arena-val">2 GiB</strong></label>
+    <input id="arena" type="range" min="0.25" max="16" value="2" step="0.25">
+    <p id="arena-out" class="out"></p>
+    <p class="note">Arithmetic from this repo's accounting: ~137.06 GiB of routed experts / 11,008 = ~12.75 MiB per expert. Every token touches 43 × 6 = 258 routed experts. This ignores shared experts, fragmentation, metadata and runtime reuse, and is not a performance claim. README §4 H2 states a cold-read upper bound of 258 × 12.75 MiB × 1.10 ≈ 3.53 GiB/token.</p>
+  </div>
+  <script>
+  (function () {
+    var pool = 11008, expert = 12.75, perToken = 258;
+    var input = document.getElementById('arena');
+    var out = document.getElementById('arena-out');
+    var val = document.getElementById('arena-val');
+    function update() {
+      var gib = parseFloat(input.value);
+      var slots = Math.floor(gib * 1024 / expert);
+      val.textContent = gib + ' GiB';
+      out.textContent = '~' + slots.toLocaleString('en-US') + ' expert slots fit (' + (slots / pool * 100).toFixed(2) + '% of 11,008 routed experts); each token touches ' + perToken + ' routed experts.';
+    }
+    input.addEventListener('input', update);
+    update();
+  })();
+  </script>
 
   <h2>Stage 2 results at a glance</h2>
   <p>T1 12/12 hand-derived JEDEC microbenchmarks exact · T2 8/8 energy vectors within 1e-9 · T3 MXFP4 bit-serial vs. INT4 at equal SQNR: SA cycle ratio 1.333×, energy ratio 1.224× · T4 64/64 seeds · T5 with refresh+ECC: makespan ratio 1.179× · T6 batch-1 = null (kept).</p>
