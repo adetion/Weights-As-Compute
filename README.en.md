@@ -45,6 +45,8 @@ All results carry an explicit evidence label: `MODEL_ONLY`, `SIMULATED`, or `DES
 | Digital subsystem | RTL elaborates/synthesizes statically; **not silicon-verified** (`DESIGNED`) |
 | FPGA board / DRAM-PIM die | hardware / vendor gates, not claimed |
 
+![Stage 2 pre-registered results](docs/figures/stage2_results.svg)
+
 **What this is not:** not a silicon measurement, not a reproduction of PAGE's 14.2× circuit result, not a claim that an external memory controller can execute MACs inside a DRAM row buffer, and not a claim of 24-hour hardware stability. See [§0 of README.md](README.md) for the full epistemic boundary.
 
 ## Quick start
