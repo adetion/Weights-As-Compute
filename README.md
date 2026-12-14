@@ -1,6 +1,6 @@
 # Weights-As-Compute
 
-[![ci](https://github.com/adetion/Weights-As-Compute/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adetion/Weights-As-Compute/actions/workflows/ci.yml) [![evidence](https://img.shields.io/badge/evidence-MODEL__ONLY%20%7C%20SIMULATED%20%7C%20DESIGNED-blue)](#0-六类陈述与认识论边界) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![English](https://img.shields.io/badge/README-English-blue)](README.en.md) [![Website](https://img.shields.io/badge/website-adetion.github.io-238636)](https://adetion.github.io/Weights-As-Compute/) [![Launch kit](https://img.shields.io/badge/launch%20kit-docs%2FLAUNCH__KIT.md-ff69b4)](docs/LAUNCH_KIT.md)
+[![ci](https://github.com/adetion/Weights-As-Compute/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adetion/Weights-As-Compute/actions/workflows/ci.yml) [![evidence](https://img.shields.io/badge/evidence-MODEL__ONLY%20%7C%20SIMULATED%20%7C%20DESIGNED-blue)](#0-六类陈述与认识论边界) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![English](https://img.shields.io/badge/README-English-blue)](README.en.md) [![中文主页](https://img.shields.io/badge/website-%E4%B8%AD%E6%96%87-238636)](https://adetion.github.io/Weights-As-Compute/zh.html) [![Launch kit](https://img.shields.io/badge/launch%20kit-docs%2FLAUNCH__KIT.md-ff69b4)](docs/LAUNCH_KIT.md)
 
 
 > **English TL;DR (non-normative summary — the Chinese sections below remain the single source of truth.)**
