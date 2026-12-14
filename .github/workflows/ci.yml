@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests-and-ci-gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install Python dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
+      - name: Pytest suite + CI gates
+        run: |
+          bash scripts/ci_synthetic.sh
+          bash scripts/ci_mock_hf.sh
+          bash scripts/ci_pud_model.sh
+          bash scripts/ci_production.sh
+          bash scripts/ci_pud_sim.sh
+      - name: Upload experimental JSON and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wac-build-artifacts
+          path: build/
+          if-no-files-found: ignore
