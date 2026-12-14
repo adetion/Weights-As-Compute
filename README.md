@@ -1,4 +1,4 @@
-# 权重即计算（weights-as-compute）
+# Weights-As-Compute
 
 ## 项目目标：为全尺寸、未缩减的 DeepSeek V4-Flash（约 284B 总量 / 约 13B 激活；43 层；256 路由专家；top-6 + 1 共享；MXFP4 专家；本仓口径全量约 145.5 GiB）构建一个个人可独立构建的「权重即计算（weights-as-compute，在 DDR / 存储层次中）」落地原型。
 
