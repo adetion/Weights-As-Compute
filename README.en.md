@@ -2,7 +2,7 @@
 
 **A research testbed for keeping large-model weights in memory/storage and computing on them on demand — instead of baking them into silicon.**
 
-[中文说明](README.md) · [Launch kit / media assets](docs/LAUNCH_KIT.md) · [Whitepaper](docs/WHITEPAPER.md) · [Stage 2 results](docs/TOP_VENUE_RESULTS.md)
+[Website](https://adetion.github.io/Weights-As-Compute/) · [中文说明](README.md) · [Launch kit / media assets](docs/LAUNCH_KIT.md) · [Whitepaper](docs/WHITEPAPER.md) · [Stage 2 results](docs/TOP_VENUE_RESULTS.md)
 
 > **Evidence labels are part of the project.** Results are explicitly tagged `MODEL_ONLY` (closed-form arithmetic), `SIMULATED` (deterministic local simulator), `DESIGNED` (RTL, not simulated on silicon), or hardware/vendor gates. Nothing here is presented as a silicon measurement.
 
